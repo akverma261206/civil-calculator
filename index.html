@@ -1,294 +1,867 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
-<title>Civil Calculator — Civil &amp; Pipeline Engineering Calculators</title>
-<meta name="description" content="Fast mobile-first Civil & Pipeline Engineering Calculators: Earthwork Qty, Welding Rod Consumption, Steel Weight, Hydrotest, Thrust Block, Concrete Mix & BOQ Summary.">
-<meta name="keywords" content="Civil Calculator, Earthwork Calculator Pipelaying, Welding Rod Consumption Calculator, Steel Weight Calculator, Hydrotest Calculator, Thrust Block Concrete">
-<meta name="theme-color" content="#0f172a">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Civil Calculator","applicationCategory":"EngineeringApplication","operatingSystem":"All","description":"Civil and pipeline site engineering calculators for earthwork, welding electrodes, steel weight, hydrotesting, thrust blocks, and concrete mix."}</script>
-<style>
-:root{--bg:#f1f5f9;--card:#fff;--navy:#0f172a;--blue:#2563eb;--blue-d:#1d4ed8;--amber:#d97706;--teal:#0d9488;--txt:#0f172a;--mut:#475569;--bdr:#cbd5e1}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;padding-bottom:36px}
-header{background:var(--navy);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(15,23,42,.2)}
-.h-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0d9488);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px;border:1px solid rgba(255,255,255,.25)}
-.brand h1{font-size:17px;font-weight:800;letter-spacing:-.2px}
-.brand p{font-size:11px;color:#94a3b8}
-button{font-family:inherit;cursor:pointer;touch-action:manipulation;border:none;border-radius:10px;font-weight:700;transition:transform .08s,background .15s}
-button:active{transform:scale(.97)}
-.boq-btn{background:#f59e0b;color:#0f172a;padding:9px 13px;font-size:12px;display:flex;align-items:center;gap:6px;white-space:nowrap}
-.boq-btn span{background:#0f172a;color:#fff;padding:1px 7px;border-radius:99px;font-size:11px}
-nav{background:#fff;border-bottom:1px solid var(--bdr);position:sticky;top:60px;z-index:19}
-.tabs{max-width:1040px;margin:0 auto;display:flex;gap:6px;padding:9px 12px;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{background:#f1f5f9;color:#334155;padding:9px 13px;font-size:12.5px;white-space:nowrap;border:1px solid #e2e8f0}
-.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-main{max-width:1040px;margin:14px auto;padding:0 12px}
-.panel{display:none}
-.panel.active{display:block}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
-.card-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #e2e8f0}
-.card-h h2{font-size:16px;font-weight:800;color:var(--navy)}
-.badge{font-size:11px;background:#eff6ff;color:var(--blue);padding:3px 8px;border-radius:6px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
-.fld{display:flex;flex-direction:column;gap:4px}
-label{font-size:11.5px;font-weight:700;color:var(--mut)}
-input,select{width:100%;padding:10px 11px;border:1.5px solid var(--bdr);border-radius:10px;font-size:14px;font-weight:600;color:var(--txt);background:#f8fafc}
-input:focus,select:focus{outline:none;border-color:var(--blue);background:#fff}
-.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px}
-.res{background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:11px}
-.res.hi{background:#eff6ff;border-color:#93c5fd}
-.res.am{background:#fffbeb;border-color:#fcd34d}
-.res small{display:block;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase}
-.res strong{display:block;font-size:17px;font-weight:800;color:var(--navy);margin-top:2px;font-variant-numeric:tabular-nums}
-.res.hi strong{color:var(--blue-d)}
-.res.am strong{color:#b45309}
-.add-btn{margin-top:14px;width:100%;background:var(--teal);color:#fff;padding:12px;font-size:13.5px}
-.subtabs{display:flex;gap:6px;margin-bottom:12px}
-.subtab{flex:1;padding:9px;font-size:12.5px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
-.subtab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.svg-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:8px;margin-top:12px;text-align:center}
-svg{max-width:100%;height:auto}
-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #e2e8f0}
-th{background:#f8fafc;font-weight:800;color:var(--navy)}
-.act-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.act-row button{flex:1;min-width:120px;padding:10px;font-size:12.5px;color:#fff}
-.b-wa{background:#16a34a}.b-csv{background:#2563eb}.b-pr{background:#0f172a}.b-cl{background:#dc2626}
-.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:99px;font-size:12.5px;font-weight:700;display:none;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-@media print{header,nav,.no-print{display:none!important}.panel{display:none!important}#p-boq{display:block!important}.card{border:none;box-shadow:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civil Calculator — Site Execution &amp; Pipeline Engineering Tools</title>
+  <meta name="description" content="Free Civil &amp; Pipeline Engineering Calculator for site engineers and contractors: Earthwork, Welding Rod Consumption, Steel Weight (BBS), Concrete Mix, Hydrostatic Testing, Brickwork, Pipe Weight, and Unit Converter." />
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #e67e22;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --result-bg: #eff6ff;
+      --result-border: #93c5fd;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    header p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 600px) {
+      .tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-btn:hover {
+      border-color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 76, 129, 0.25);
+    }
+    .calc-panel {
+      display: none;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .calc-panel.active {
+      display: block;
+    }
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .panel-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 540px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .pill {
+      background: #e2e8f0;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .pill:hover {
+      background: #cbd5e1;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-calc {
+      flex: 2;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-calc:hover {
+      background: var(--primary-dark);
+    }
+    .btn-reset {
+      flex: 1;
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .result-box {
+      margin-top: 18px;
+      background: var(--result-bg);
+      border: 1.5px solid var(--result-border);
+      border-radius: 10px;
+      padding: 14px;
+      display: none;
+    }
+    .result-box.show {
+      display: block;
+    }
+    .result-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .res-item {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid #dbeafe;
+    }
+    .res-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .res-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 2px;
+    }
+    .note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 24px;
+      padding: 0 16px;
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <h1>Civil Calculator</h1>
+    <p>Site Execution &amp; Pipeline Engineering Utilities</p>
+  </header>
 
-<header>
-  <div class="h-in">
-    <div class="brand">
-      <div class="logo">CC</div>
-      <div>
-        <h1>Civil Calculator</h1>
-        <p>Pipeline &amp; Site Engineering Suite</p>
+  <div class="container">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" onclick="openTab('earthwork', this)">1. Earthwork</button>
+      <button type="button" class="tab-btn" onclick="openTab('welding', this)">2. Welding Rod</button>
+      <button type="button" class="tab-btn" onclick="openTab('steel', this)">3. Steel Weight</button>
+      <button type="button" class="tab-btn" onclick="openTab('concrete', this)">4. Concrete Mix</button>
+      <button type="button" class="tab-btn" onclick="openTab('hydro', this)">5. Hydro Test</button>
+      <button type="button" class="tab-btn" onclick="openTab('brick', this)">6. Brickwork</button>
+      <button type="button" class="tab-btn" onclick="openTab('pipe', this)">7. Pipe Weight</button>
+      <button type="button" class="tab-btn" onclick="openTab('convert', this)">8. Unit Converter</button>
+    </div>
+
+    <!-- 1. EARTHWORK -->
+    <section id="earthwork" class="calc-panel active">
+      <div class="panel-title">Trench Excavation &amp; Backfill Calculator</div>
+      <div class="panel-desc">Supports rectangular &amp; trapezoidal pipeline trenches with sand bedding and pipe volume deduction.</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="ew_len">Trench Length (m)</label>
+          <input type="number" id="ew_len" step="any" placeholder="e.g. 100" />
+        </div>
+        <div class="form-group">
+          <label for="ew_depth">Excavation Depth (m)</label>
+          <input type="number" id="ew_depth" step="any" placeholder="e.g. 1.5" />
+        </div>
+        <div class="form-group">
+          <label for="ew_topw">Top Width (m)</label>
+          <input type="number" id="ew_topw" step="any" placeholder="e.g. 1.0" />
+        </div>
+        <div class="form-group">
+          <label for="ew_botw">Bottom Width (m)</label>
+          <input type="number" id="ew_botw" step="any" placeholder="Same as Top if vertical" />
+        </div>
+        <div class="form-group">
+          <label for="ew_od">Pipe Outer Dia OD (mm) [Optional]</label>
+          <input type="number" id="ew_od" step="any" value="0" placeholder="e.g. 400" />
+        </div>
+        <div class="form-group">
+          <label for="ew_bed">Sand Bedding Thickness (mm) [Optional]</label>
+          <input type="number" id="ew_bed" step="any" value="0" placeholder="e.g. 150" />
+        </div>
       </div>
-    </div>
-    <button type="button" class="boq-btn" onclick="openTab('p-boq')">BOQ Summary <span id="boq-cnt">0</span></button>
-  </div>
-</header>
-
-<nav>
-  <div class="tabs" id="nav-tabs">
-    <button type="button" class="tab active" data-t="p-ew" onclick="openTab('p-ew')">1. Earthwork Qty</button>
-    <button type="button" class="tab" data-t="p-wd" onclick="openTab('p-wd')">2. Welding Rod</button>
-    <button type="button" class="tab" data-t="p-st" onclick="openTab('p-st')">3. Steel Weight</button>
-    <button type="button" class="tab" data-t="p-ht" onclick="openTab('p-ht')">4. Hydrotest</button>
-    <button type="button" class="tab" data-t="p-tb" onclick="openTab('p-tb')">5. Thrust Block</button>
-    <button type="button" class="tab" data-t="p-cm" onclick="openTab('p-cm')">6. Concrete Mix</button>
-    <button type="button" class="tab" data-t="p-uc" onclick="openTab('p-uc')">7. Converter &amp; IS</button>
-    <button type="button" class="tab" data-t="p-boq" onclick="openTab('p-boq')">8. BOQ Sheet</button>
-  </div>
-</nav>
-
-<main>
-<!-- 1. EARTHWORK QTY -->
-<section id="p-ew" class="panel active">
-  <div class="card">
-    <div class="card-h"><h2>Earthwork Quantity (Pipelaying)</h2><span class="badge">IS 7634-2 Trench</span></div>
-    <div class="grid">
-      <div class="fld"><label>Pipe OD (mm)</label><input type="number" id="ew-od" value="400" oninput="calcEW()"></div>
-      <div class="fld"><label>Side Clearance (mm)</label><input type="number" id="ew-cl" value="300" oninput="calcEW()"></div>
-      <div class="fld"><label>Top Earth Cover (m)</label><input type="number" id="ew-cv" value="1.2" step="0.1" oninput="calcEW()"></div>
-      <div class="fld"><label>Sand Bedding (mm)</label><input type="number" id="ew-bd" value="150" oninput="calcEW()"></div>
-      <div class="fld"><label>Side Slope (H:V)</label>
-        <select id="ew-sl" onchange="calcEW()">
-          <option value="0">Vertical 0:1</option>
-          <option value="0.25" selected>Stiff Soil 0.25:1</option>
-          <option value="0.5">Medium Soil 0.5:1</option>
-          <option value="1">Loose Soil 1:1</option>
-        </select>
+      <div class="btn-row">
+        <button type="button" class="btn-calc" onclick="calcEarthwork()">Calculate Earthwork</button>
+        <button type="button" class="btn-reset" onclick="resetPanel('earthwork')">Reset</button>
       </div>
-      <div class="fld"><label>Trench Length (m)</label><input type="number" id="ew-ln" value="100" oninput="calcEW()"></div>
-    </div>
-    <div class="svg-box"><svg id="ew-svg" viewBox="0 0 360 155" width="360" height="155"></svg></div>
-    <div class="res-grid">
-      <div class="res"><small>Bottom / Top Width</small><strong id="ew-w">1.00 / 1.88 m</strong></div>
-      <div class="res"><small>Total Trench Depth</small><strong id="ew-d">1.75 m</strong></div>
-      <div class="res hi"><small>Excavation Volume</small><strong id="ew-ex">252.00 m³</strong></div>
-      <div class="res am"><small>Sand Bedding</small><strong id="ew-sb">15.28 m³</strong></div>
-      <div class="res"><small>Net Backfill</small><strong id="ew-bf">224.15 m³</strong></div>
-      <div class="res"><small>Surplus Soil (Bank)</small><strong id="ew-sp">27.85 m³</strong></div>
-    </div>
-    <button type="button" class="add-btn" onclick="addEW()">+ Add Earthwork to BOQ Summary</button>
-  </div>
-</section>
+      <div id="res_earthwork" class="result-box"></div>
+    </section>
 
-<!-- 2. WELDING ROD CONSUMPTION -->
-<section id="p-wd" class="panel">
-  <div class="card">
-    <div class="card-h"><h2>Welding Rod Consumption (MS Pipe)</h2><span class="badge">Butt-Weld V-Groove</span></div>
-    <div class="grid">
-      <div class="fld"><label>Pipe OD (mm)</label><input type="number" id="wd-od" value="400" oninput="calcWD()"></div>
-      <div class="fld"><label>Wall Thickness (mm)</label><input type="number" id="wd-th" value="6" step="0.5" oninput="calcWD()"></div>
-      <div class="fld"><label>Input Mode</label>
-        <select id="wd-md" onchange="toggleWDMode();calcWD()">
-          <option value="len" selected>By Pipeline Length (m)</option>
-          <option value="jnt">By Joint Count (Nos)</option>
-        </select>
+    <!-- 2. WELDING ROD -->
+    <section id="welding" class="calc-panel">
+      <div class="panel-title">MS Pipe Welding Rod / Electrode Calculator</div>
+      <div class="panel-desc">Estimates weld metal &amp; electrode consumption (E6013 / E7018) for circumferential pipe joints.</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="wl_od">Pipe Outer Diameter OD (mm)</label>
+          <input type="number" id="wl_od" step="any" placeholder="e.g. 508" />
+        </div>
+        <div class="form-group">
+          <label for="wl_thk">Pipe Wall Thickness (mm)</label>
+          <input type="number" id="wl_thk" step="any" placeholder="e.g. 8" />
+        </div>
+        <div class="form-group">
+          <label for="wl_joints">Number of Pipe Joints</label>
+          <input type="number" id="wl_joints" step="1" value="1" placeholder="e.g. 10" />
+        </div>
+        <div class="form-group">
+          <label for="wl_type">Joint Type</label>
+          <select id="wl_type">
+            <option value="butt">Single-V Butt Weld (60&deg; Bevel)</option>
+            <option value="fillet">Fillet / Sleeve Weld</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="wl_loss">Stub End &amp; Spatter Loss (%)</label>
+          <input type="number" id="wl_loss" step="any" value="35" />
+        </div>
       </div>
-      <div class="fld" id="wd-ln-box"><label>Pipeline Length (m)</label><input type="number" id="wd-ln" value="300" oninput="calcWD()"></div>
-      <div class="fld" id="wd-pl-box"><label>Pipe Std Length</label>
-        <select id="wd-pl" onchange="calcWD()">
-          <option value="6" selected>6 m Pipe</option>
-          <option value="12">12 m Pipe</option>
-        </select>
+      <div class="btn-row">
+        <button type="button" class="btn-calc" onclick="calcWelding()">Calculate Electrode</button>
+        <button type="button" class="btn-reset" onclick="resetPanel('welding')">Reset</button>
       </div>
-      <div class="fld" id="wd-jn-box" style="display:none"><label>Joint Count (Nos)</label><input type="number" id="wd-jn" value="50" oninput="calcWD()"></div>
-      <div class="fld"><label>Bevel Angle (deg)</label><input type="number" id="wd-ang" value="60" oninput="calcWD()"></div>
-      <div class="fld"><label>Root Gap (mm)</label><input type="number" id="wd-gap" value="2.5" step="0.5" oninput="calcWD()"></div>
-      <div class="fld"><label>Electrode Grade</label>
-        <select id="wd-el" onchange="calcWD()">
-          <option value="E6010">E6010 (Root 2.5mm)</option>
-          <option value="E7018" selected>E7018 (Fill/Cap 3.15mm)</option>
-        </select>
-      </div>
-      <div class="fld"><label>Stub/Spatter Wastage (%)</label><input type="number" id="wd-ws" value="20" oninput="calcWD()"></div>
-    </div>
-    <div class="res-grid">
-      <div class="res"><small>Total Weld Joints</small><strong id="wd-rj">50 Nos</strong></div>
-      <div class="res"><small>Pure Weld Metal</small><strong id="wd-rm">21.95 kg</strong></div>
-      <div class="res hi"><small>Total Electrodes</small><strong id="wd-re">38.74 kg</strong></div>
-      <div class="res am"><small>Approx Rods</small><strong id="wd-rr">1,211 Nos</strong></div>
-      <div class="res hi"><small>5 kg Packets</small><strong id="wd-rp">8 Packets</strong></div>
-    </div>
-    <button type="button" class="add-btn" onclick="addWD()">+ Add Welding Electrodes to BOQ Summary</button>
-  </div>
-</section>
+      <div id="res_welding" class="result-box"></div>
+    </section>
 
-<!-- 3. STEEL WEIGHT -->
-<section id="p-st" class="panel">
-  <div class="card">
-    <div class="card-h"><h2>Steel Weight Calculator</h2><span class="badge">Density 7850 kg/m³</span></div>
-    <div class="subtabs">
-      <button type="button" class="subtab active" id="st-b-pipe" onclick="setST('pipe')">MS Pipe</button>
-      <button type="button" class="subtab" id="st-b-bar" onclick="setST('bar')">TMT Rebar BBS</button>
-      <button type="button" class="subtab" id="st-b-plt" onclick="setST('plt')">MS Plate</button>
-    </div>
-    <div id="st-f-pipe" class="grid">
-      <div class="fld"><label>Pipe OD (mm)</label><input type="number" id="sp-od" value="323.9" step="0.1" oninput="calcST()"></div>
-      <div class="fld"><label>Thickness (mm)</label><input type="number" id="sp-th" value="6" step="0.1" oninput="calcST()"></div>
-      <div class="fld"><label>Total Length (m)</label><input type="number" id="sp-ln" value="100" oninput="calcST()"></div>
-    </div>
-    <div id="st-f-bar" class="grid" style="display:none">
-      <div class="fld"><label>Bar Dia D (mm)</label>
-        <select id="sb-d" onchange="calcST()">
-          <option value="8">8 mm</option><option value="10">10 mm</option><option value="12" selected>12 mm</option>
-          <option value="16">16 mm</option><option value="20">20 mm</option><option value="25">25 mm</option><option value="32">32 mm</option>
-        </select>
+    <!-- 3. STEEL WEIGHT -->
+    <section id="steel" class="calc-panel">
+      <div class="panel-title">Reinforcement Steel Weight (BBS)</div>
+      <div class="panel-desc">Standard unit weight calculation using D&sup2; / 162.2 formula for TMT bars.</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="st_dia">Bar Diameter (mm)</label>
+          <input type="number" id="st_dia" step="any" placeholder="e.g. 12" />
+          <div class="quick-pills">
+            <button type="button" class="pill" onclick="setVal('st_dia', 8)">8mm</button>
+            <button type="button" class="pill" onclick="setVal('st_dia', 10)">10mm</button>
+            <button type="button" class="pill" onclick="setVal('st_dia', 12)">12mm</button>
+            <button type="button" class="pill" onclick="setVal('st_dia', 16)">16mm</button>
+            <button type="button" class="pill" onclick="setVal('st_dia', 20)">20mm</button>
+            <button type="button" class="pill" onclick="setVal('st_dia', 25)">25mm</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="st_len">Cutting Length per Bar (m)</label>
+          <input type="number" id="st_len" step="any" placeholder="e.g. 12" />
+        </div>
+        <div class="form-group">
+          <label for="st_qty">Number of Bars (Nos)</label>
+          <input type="number" id="st_qty" step="1" value="1" placeholder="e.g. 25" />
+        </div>
+        <div class="form-group">
+          <label for="st_wastage">Rolling &amp; Cut Wastage (%)</label>
+          <input type="number" id="st_wastage" step="any" value="3" />
+        </div>
       </div>
-      <div class="fld"><label>Cutting Length (m)</label><input type="number" id="sb-ln" value="6" step="0.1" oninput="calcST()"></div>
-      <div class="fld"><label>No. of Bars (Nos)</label><input type="number" id="sb-no" value="50" oninput="calcST()"></div>
-    </div>
-    <div id="st-f-plt" class="grid" style="display:none">
-      <div class="fld"><label>Length L (m)</label><input type="number" id="sl-l" value="2.5" step="0.1" oninput="calcST()"></div>
-      <div class="fld"><label>Width W (m)</label><input type="number" id="sl-w" value="1.25" step="0.05" oninput="calcST()"></div>
-      <div class="fld"><label>Thickness t (mm)</label><input type="number" id="sl-t" value="10" step="0.5" oninput="calcST()"></div>
-      <div class="fld"><label>Quantity (Nos)</label><input type="number" id="sl-n" value="4" oninput="calcST()"></div>
-    </div>
-    <div class="res-grid">
-      <div class="res"><small>Unit Weight</small><strong id="st-u">47.08 kg/m</strong></div>
-      <div class="res hi"><small>Total Weight (kg)</small><strong id="st-kg">4,707.7 kg</strong></div>
-      <div class="res am"><small>Total Weight (MT)</small><strong id="st-mt">4.708 MT</strong></div>
-    </div>
-    <button type="button" class="add-btn" onclick="addST()">+ Add Steel Weight to BOQ Summary</button>
-  </div>
-</section>
-
-<!-- 4. HYDROTEST WATER & PRESSURE -->
-<section id="p-ht" class="panel">
-  <div class="card">
-    <div class="card-h"><h2>Hydrotest Water &amp; Pressure</h2><span class="badge">1.5x Test Norm</span></div>
-    <div class="grid">
-      <div class="fld"><label>Pipe OD (mm)</label><input type="number" id="ht-od" value="400" oninput="calcHT()"></div>
-      <div class="fld"><label>Wall Thickness (mm)</label><input type="number" id="ht-th" value="6" step="0.5" oninput="calcHT()"></div>
-      <div class="fld"><label>Section Length (m)</label><input type="number" id="ht-ln" value="500" oninput="calcHT()"></div>
-      <div class="fld"><label>Working Press. (kg/cm²)</label><input type="number" id="ht-wp" value="6" step="0.5" oninput="calcHT()"></div>
-    </div>
-    <div class="res-grid">
-      <div class="res hi"><small>Water Volume (m³)</small><strong id="ht-m3">59.12 m³</strong></div>
-      <div class="res"><small>Water Volume (Liters)</small><strong id="ht-lt">59,118 L</strong></div>
-      <div class="res am"><small>12 kL Water Tankers</small><strong id="ht-tk">5 Tankers</strong></div>
-      <div class="res hi"><small>Test Pressure (1.5x)</small><strong id="ht-tp">9.0 kg/cm²</strong></div>
-    </div>
-    <button type="button" class="add-btn" onclick="addHT()">+ Add Hydrotest Water to BOQ Summary</button>
-  </div>
-</section>
-
-<!-- 5. THRUST BLOCK CONCRETE -->
-<section id="p-tb" class="panel">
-  <div class="card">
-    <div class="card-h"><h2>Thrust Block Concrete Estimator</h2><span class="badge">M20 Anchor Block</span></div>
-    <div class="grid">
-      <div class="fld"><label>Bend / Fitting Type</label>
-        <select id="tb-ang" onchange="calcTB()">
-          <option value="11.25">11.25° Horizontal Bend</option>
-          <option value="22.5">22.5° Horizontal Bend</option>
-          <option value="45">45° Horizontal Bend</option>
-          <option value="90" selected>90° Horizontal Bend</option>
-          <option value="dead">Dead End / Tee (90°)</option>
-        </select>
+      <div class="btn-row">
+        <button type="button" class="btn-calc" onclick="calcSteel()">Calculate Steel Weight</button>
+        <button type="button" class="btn-reset" onclick="resetPanel('steel')">Reset</button>
       </div>
-      <div class="fld"><label>Pipe Dia (mm)</label><input type="number" id="tb-od" value="400" oninput="calcTB()"></div>
-      <div class="fld"><label>Test Pressure (kg/cm²)</label><input type="number" id="tb-pr" value="10" step="0.5" oninput="calcTB()"></div>
-      <div class="fld"><label>Soil SBC (kN/m²)</label><input type="number" id="tb-sbc" value="120" oninput="calcTB()"></div>
-    </div>
-    <div class="res-grid">
-      <div class="res hi"><small>Hydraulic Thrust Force</small><strong id="tb-f">174.16 kN</strong></div>
-      <div class="res"><small>Min Bearing Area (FOS 1.5)</small><strong id="tb-a">2.18 m²</strong></div>
-      <div class="res am"><small>Concrete Volume (M20)</small><strong id="tb-v">2.40 m³</strong></div>
-    </div>
-    <button type="button" class="add-btn" onclick="addTB()">+ Add Thrust Block to BOQ Summary</button>
-  </div>
-</section>
+      <div id="res_steel" class="result-box"></div>
+    </section>
 
-<!-- 6. CONCRETE MIX M10-M30 -->
-<section id="p-cm" class="panel">
-  <div class="card">
-    <div class="card-h"><h2>Concrete Mix Material Calculator</h2><span class="badge">IS 456 Dry Factor 1.54</span></div>
-    <div class="grid">
-      <div class="fld"><label>Concrete Grade</label>
-        <select id="cm-gr" onchange="calcCM()">
-          <option value="1:3:6">M10 (1 : 3 : 6)</option>
-          <option value="1:2:4">M15 (1 : 2 : 4)</option>
-          <option value="1:1.5:3" selected>M20 (1 : 1.5 : 3)</option>
-          <option value="1:1:2">M25 (1 : 1 : 2)</option>
-          <option value="1:0.75:1.5">M30 (1 : 0.75 : 1.5)</option>
-        </select>
+    <!-- 4. CONCRETE MIX -->
+    <section id="concrete" class="calc-panel">
+      <div class="panel-title">Concrete Volume &amp; Material Estimator</div>
+      <div class="panel-desc">Calculates Cement bags (50 kg), Sand, and Coarse Aggregate for PCC &amp; RCC grades.</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="cn_len">Length (m)</label>
+          <input type="number" id="cn_len" step="any" placeholder="e.g. 5" />
+        </div>
+        <div class="form-group">
+          <label for="cn_wid">Width (m)</label>
+          <input type="number" id="cn_wid" step="any" placeholder="e.g. 4" />
+        </div>
+        <div class="form-group">
+          <label for="cn_thk">Thickness / Depth (m)</label>
+          <input type="number" id="cn_thk" step="any" placeholder="e.g. 0.15" />
+        </div>
+        <div class="form-group">
+          <label for="cn_grade">Concrete Grade (Nominal Mix)</label>
+          <select id="cn_grade">
+            <option value="1:4:8">M7.5 (1 : 4 : 8)</option>
+            <option value="1:3:6">M10 (1 : 3 : 6)</option>
+            <option value="1:2:4" selected>M15 (1 : 2 : 4)</option>
+            <option value="1:1.5:3">M20 (1 : 1.5 : 3)</option>
+            <option value="1:1:2">M25 (1 : 1 : 2)</option>
+          </select>
+        </div>
       </div>
-      <div class="fld"><label>Wet Concrete Volume (m³)</label><input type="number" id="cm-vl" value="5" step="0.1" oninput="calcCM()"></div>
-    </div>
-    <div class="res-grid">
-      <div class="res hi"><small>Cement (50 kg Bags)</small><strong id="cm-c">40.3 Bags</strong></div>
-      <div class="res am"><small>Fine Sand</small><strong id="cm-s">2.10 m³ (74.2 CFT)</strong></div>
-      <div class="res"><small>Coarse Aggregate</small><strong id="cm-a">4.20 m³ (148.3 CFT)</strong></div>
-      <div class="res"><small>Water (W/C 0.48)</small><strong id="cm-w">968 Liters</strong></div>
-    </div>
-    <button type="button" class="add-btn" onclick="addCM()">+ Add Concrete Materials to BOQ Summary</button>
-  </div>
-</section>
+      <div class="btn-row">
+        <button type="button" class="btn-calc" onclick="calcConcrete()">Calculate Materials</button>
+        <button type="button" class="btn-reset" onclick="resetPanel('concrete')">Reset</button>
+      </div>
+      <div id="res_concrete" class="result-box"></div>
+    </section>
 
-<!-- 7. UNIT CONVERTER & IS CODES -->
-<section id="p-uc" class="panel">
-  <div class="card">
-    <div class="card-h"><h2>Quick Engineering Unit Converter</h2><span class="badge">Instant Bi-Directional</span></div>
-    <div class="grid">
-      <div class="fld"><label>Meters (m)</label><input type="number" id="u-m" value="1" oninput="cv('m')"></div>
-      <div class="fld"><label>Feet (ft)</label><input type="number" id="u-ft" value="3.2808" oninput="cv('ft')"></div>
-      <div class="fld"><label>Millimeters (mm)</label><input type="number" id="u-mm" value="25.4" oninput="cv('mm')"></div>
-      <div class="fld"><label>Inches (in)</label><input type="number" id="u-in" value="1" oninput="cv('in')"></div>
-      <div class="fld"><label>Pressure (kg/cm²)</label><input type="number" id="u-kg" value="10" oninput="cv('kg')"></div>
-      <div class="fld"><label>Bar / m-Head</label><input type="text" id="u-bh" value="9.81 Bar / 100 m" readonly></div>
-      <div class="fld"><label>Volume (m³)</label><input type="number" id="u-m3" value="1" oninput="cv('m3')"></div>
-      <div class="fld"><label>Liters / CFT</label><input type="text" id="u-lc" value="1000 L / 35.31 CFT" readonly></div>
+    <!-- 5. HYDROSTATIC TEST -->
+    <section id="hydro" class="calc-panel">
+      <div class="panel-title">Pipeline Hydrostatic Testing (HT) Calculator</div>
+      <div class="panel-desc">Computes water filling volume, tanker count, and test pressure as per IS 7634 / pipeline norms.</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="ht_id">Pipe Internal Diameter ID (mm)</label>
+          <input type="number" id="ht_id" step="any" placeholder="e.g. 280" />
+        </div>
+        <div class="form-group">
+          <label for="ht_len">Test Section Length (m)</label>
+          <input type="number" id="ht_len" step="any" placeholder="e.g. 500" />
+        </div>
+        <div class="form-group">
+          <label for="ht_wp">Working Pressure (kg/cm&sup2;)</label>
+          <input type="number" id="ht_wp" step="any" placeholder="e.g. 6" />
+        </div>
+        <div class="form-group">
+          <label for="ht_mult">Test Pressure Factor</label>
+          <select id="ht_mult">
+            <option value="1.5" selected>1.5 &times; Working Pressure (Standard)</option>
+            <option value="2.0">2.0 &times; Working Pressure</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-calc" onclick="calcHydro()">Calculate Hydro Test</button>
+        <button type="button" class="btn-reset" onclick="resetPanel('hydro')">Reset</button>
+      </div>
+      <div id="res_hydro" class="result-box"></div>
+    </section>
+
+    <!-- 6. BRICKWORK -->
+    <section id="brick" class="calc-panel">
+      <div class="panel-title">Brickwork &amp; Mortar Calculator</div>
+      <div class="panel-desc">Calculates brick quantity, cement bags, and sand for masonry walls.</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="br_len">Wall Length (m)</label>
+          <input type="number" id="br_len" step="any" placeholder="e.g. 10" />
+        </div>
+        <div class="form-group">
+          <label for="br_hgt">Wall Height (m)</label>
+          <input type="number" id="br_hgt" step="any" placeholder="e.g. 3" />
+        </div>
+        <div class="form-group">
+          <label for="br_thk">Wall Thickness (mm)</label>
+          <select id="br_thk">
+            <option value="230" selected>230 mm (9 inch Full Brick)</option>
+            <option value="115">115 mm (4.5 inch Half Brick)</option>
+            <option value="200">200 mm (Modular 1-Brick)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="br_mix">Cement Mortar Ratio</label>
+          <select id="br_mix">
+            <option value="4">1 : 4 (Half Brick / High Strength)</option>
+            <option value="5">1 : 5 (Standard Masonry)</option>
+            <option value="6" selected>1 : 6 (General Wall Masonry)</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-calc" onclick="calcBrick()">Calculate Brickwork</button>
+        <button type="button" class="btn-reset" onclick="resetPanel('brick')">Reset</button>
+      </div>
+      <div id="res_brick" class="result-box"></div>
+    </section>
+
+    <!-- 7. PIPE WEIGHT -->
+    <section id="pipe" class="calc-panel">
+      <div class="panel-title">MS &amp; HDPE Pipe Weight Calculator</div>
+      <div class="panel-desc">Computes unit weight (kg/m), total tonnage, and trailer load capacity.</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="pp_mat">Pipe Material</label>
+          <select id="pp_mat">
+            <option value="7850" selected>Mild Steel (MS — 7850 kg/m&sup3;)</option>
+            <option value="955">HDPE PE100 (955 kg/m&sup3;)</option>
+            <option value="7200">Ductile Iron / CI (7200 kg/m&sup3;)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pp_od">Outer Diameter OD (mm)</label>
+          <input type="number" id="pp_od" step="any" placeholder="e.g. 610" />
+        </div>
+        <div class="form-group">
+          <label for="pp_thk">Wall Thickness (mm)</label>
+          <input type="number" id="pp_thk" step="any" placeholder="e.g. 8" />
+        </div>
+        <div class="form-group">
+          <label for="pp_len">Total Pipe Length (m)</label>
+          <input type="number" id="pp_len" step="any" placeholder="e.g. 120" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-calc" onclick="calcPipe()">Calculate Pipe Weight</button>
+        <button type="button" class="btn-reset" onclick="resetPanel('pipe')">Reset</button>
+      </div>
+      <div id="res_pipe" class="result-box"></div>
+    </section>
+
+    <!-- 8. UNIT CONVERTER -->
+    <section id="convert" class="calc-panel">
+      <div class="panel-title">Civil Site Unit Converter</div>
+      <div class="panel-desc">Instant conversion for Length, Area, Volume, and Pipeline Pressure.</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="cv_cat">Category</label>
+          <select id="cv_cat" onchange="updateConvUnits()">
+            <option value="length" selected>Length (m, ft, inch, mm)</option>
+            <option value="area">Area (m&sup2;, ft&sup2;, Acre, Hectare)</option>
+            <option value="volume">Volume (m&sup3;, CFT, Liters)</option>
+            <option value="pressure">Pressure (kg/cm&sup2;, bar, PSI, m Head)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cv_val">Enter Value</label>
+          <input type="number" id="cv_val" step="any" placeholder="e.g. 10" oninput="calcConvert()" />
+        </div>
+        <div class="form-group">
+          <label for="cv_from">From Unit</label>
+          <select id="cv_from" onchange="calcConvert()"></select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-calc" onclick="calcConvert()">Convert Now</button>
+        <button type="button" class="btn-reset" onclick="resetPanel('convert')">Reset</button>
+      </div>
+      <div id="res_convert" class="result-box"></div>
+    </section>
+  </div>
+
+  <footer>
+    Civil Calculator &bull; Built for Site Engineers &amp; Pipeline Execution Teams
+  </footer>
+
+  <script>
+    function openTab(tabId, btn) {
+      var panels = document.querySelectorAll('.calc-panel');
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].classList.remove('active');
+      }
+      var btns = document.querySelectorAll('.tab-btn');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].classList.remove('active');
+      }
+      var target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function setVal(id, val) {
+      var el = document.getElementById(id);
+      if (el) el.value = val;
+    }
+
+    function resetPanel(panelId) {
+      var panel = document.getElementById(panelId);
+      if (!panel) return;
+      var inputs = panel.querySelectorAll('input');
+      for (var i = 0; i < inputs.length; i++) {
+        if (inputs[i].id === 'wl_joints' || inputs[i].id === 'st_qty') {
+          inputs[i].value = '1';
+        } else if (inputs[i].id === 'wl_loss') {
+          inputs[i].value = '35';
+        } else if (inputs[i].id === 'st_wastage') {
+          inputs[i].value = '3';
+        } else if (inputs[i].id === 'ew_od' || inputs[i].id === 'ew_bed') {
+          inputs[i].value = '0';
+        } else {
+          inputs[i].value = '';
+        }
+      }
+      var res = panel.querySelector('.result-box');
+      if (res) {
+        res.classList.remove('show');
+        res.innerHTML = '';
+      }
+    }
+
+    function showResult(boxId, items, note) {
+      var box = document.getElementById(boxId);
+      if (!box) return;
+      var html = '<div class="result-title">Calculation Results</div><div class="result-grid">';
+      for (var i = 0; i < items.length; i++) {
+        html += '<div class="res-item"><div class="res-label">' + items[i].label + '</div><div class="res-val">' + items[i].val + '</div></div>';
+      }
+      html += '</div>';
+      if (note) {
+        html += '<div class="note">' + note + '</div>';
+      }
+      box.innerHTML = html;
+      box.classList.add('show');
+    }
+
+    function num(id) {
+      var v = parseFloat(document.getElementById(id).value);
+      return isNaN(v) ? 0 : v;
+    }
+
+    function fmt(n, d) {
+      if (typeof d === 'undefined') d = 2;
+      return Number(n).toLocaleString('en-IN', { maximumFractionDigits: d, minimumFractionDigits: d });
+    }
+
+    // 1. Earthwork
+    function calcEarthwork() {
+      var L = num('ew_len');
+      var D = num('ew_depth');
+      var Wtop = num('ew_topw');
+      var Wbot = num('ew_botw') || Wtop;
+      var od = num('ew_od') / 1000;
+      var bed = num('ew_bed') / 1000;
+
+      if (L <= 0 || D <= 0 || Wtop <= 0) {
+        alert('Please enter valid Length, Depth, and Top Width.');
+        return;
+      }
+      var avgW = (Wtop + Wbot) / 2;
+      var excVol = L * avgW * D;
+      var sandVol = L * Wbot * bed;
+      var pipeVol = L * (Math.PI / 4) * od * od;
+      var backfillVol = Math.max(0, excVol - sandVol - pipeVol);
+
+      showResult('res_earthwork', [
+        { label: 'Total Excavation', val: fmt(excVol) + ' m³' },
+        { label: 'Excavation (CFT)', val: fmt(excVol * 35.3147) + ' cft' },
+        { label: 'Sand Bedding Vol.', val: fmt(sandVol) + ' m³' },
+        { label: 'Net Backfill Vol.', val: fmt(backfillVol) + ' m³' }
+      ], 'Pipe displacement deducted: ' + fmt(pipeVol, 3) + ' m³.');
+    }
+
+    // 2. Welding Rod
+    function calcWelding() {
+      var od = num('wl_od');
+      var t = num('wl_thk');
+      var joints = num('wl_joints') || 1;
+      var type = document.getElementById('wl_type').value;
+      var lossPct = num('wl_loss');
+
+      if (od <= 0 || t <= 0) {
+        alert('Please enter valid Pipe OD and Wall Thickness.');
+        return;
+      }
+      var circumM = (Math.PI * od) / 1000;
+      var totalWeldM = circumM * joints;
+      var areaMm2 = (type === 'butt')
+        ? (0.58 * t * t + 1.5 * t + 2.0)
+        : (0.5 * t * t * 1.15);
+      var depKg = totalWeldM * areaMm2 * 1e-6 * 7850;
+      var grossKg = depKg * (1 + lossPct / 100);
+      var rodsApprox = Math.ceil(grossKg / 0.032); // ~32g per 3.15x350mm rod
+
+      showResult('res_welding', [
+        { label: 'Total Weld Length', val: fmt(totalWeldM) + ' m' },
+        { label: 'Deposited Metal', val: fmt(depKg) + ' kg' },
+        { label: 'Electrode Required', val: fmt(grossKg) + ' kg' },
+        { label: 'Approx. Rods (3.15mm)', val: rodsApprox + ' pcs' }
+      ], 'Includes ' + lossPct + '% stub-end & spatter allowance (~' + fmt(grossKg / 5, 1) + ' boxes of 5 kg).');
+    }
+
+    // 3. Steel Weight
+    function calcSteel() {
+      var d = num('st_dia');
+      var len = num('st_len');
+      var qty = num('st_qty') || 1;
+      var waste = num('st_wastage');
+
+      if (d <= 0 || len <= 0) {
+        alert('Please enter valid Bar Diameter and Length.');
+        return;
+      }
+      var unitWt = (d * d) / 162.2;
+      var netKg = unitWt * len * qty;
+      var grossKg = netKg * (1 + waste / 100);
+      var bars12m = (len * qty) / 12;
+
+      showResult('res_steel', [
+        { label: 'Unit Weight', val: fmt(unitWt, 3) + ' kg/m' },
+        { label: 'Net Steel Weight', val: fmt(netKg) + ' kg' },
+        { label: 'Gross Wt (+' + waste + '%)', val: fmt(grossKg) + ' kg' },
+        { label: 'Weight in MT', val: fmt(grossKg / 1000, 3) + ' MT' }
+      ], 'Total running length: ' + fmt(len * qty) + ' m (~' + fmt(bars12m, 1) + ' full 12m bars).');
+    }
+
+    // 4. Concrete Mix
+    function calcConcrete() {
+      var L = num('cn_len');
+      var W = num('cn_wid');
+      var T = num('cn_thk');
+      var parts = document.getElementById('cn_grade').value.split(':');
+      var c = parseFloat(parts[0]), s = parseFloat(parts[1]), a = parseFloat(parts[2]);
+
+      if (L <= 0 || W <= 0 || T <= 0) {
+        alert('Please enter valid Length, Width, and Thickness.');
+        return;
+      }
+      var wetVol = L * W * T;
+      var dryVol = wetVol * 1.54;
+      var sum = c + s + a;
+      var cemVol = (c / sum) * dryVol;
+      var cemBags = cemVol / 0.035;
+      var sandVol = (s / sum) * dryVol;
+      var aggVol = (a / sum) * dryVol;
+
+      showResult('res_concrete', [
+        { label: 'Wet Concrete Vol.', val: fmt(wetVol) + ' m³' },
+        { label: 'Cement (50 kg bags)', val: fmt(cemBags, 1) + ' bags' },
+        { label: 'Sand Volume', val: fmt(sandVol) + ' m³ (' + fmt(sandVol * 35.315, 0) + ' cft)' },
+        { label: 'Aggregate Volume', val: fmt(aggVol) + ' m³ (' + fmt(aggVol * 35.315, 0) + ' cft)' }
+      ], 'Calculated using 1.54 dry volume bulking factor (' + fmt(cemBags * 50, 0) + ' kg cement).');
+    }
+
+    // 5. Hydrostatic Test
+    function calcHydro() {
+      var idMm = num('ht_id');
+      var len = num('ht_len');
+      var wp = num('ht_wp');
+      var mult = parseFloat(document.getElementById('ht_mult').value);
+
+      if (idMm <= 0 || len <= 0) {
+        alert('Please enter valid Pipe ID and Section Length.');
+        return;
+      }
+      var idM = idMm / 1000;
+      var volM3 = (Math.PI / 4) * idM * idM * len;
+      var liters = volM3 * 1000;
+      var testP = wp * mult;
+
+      showResult('res_hydro', [
+        { label: 'Water Volume (m³)', val: fmt(volM3) + ' m³' },
+        { label: 'Water Volume (Liters)', val: fmt(liters, 0) + ' L' },
+        { label: 'Test Pressure', val: fmt(testP) + ' kg/cm²' },
+        { label: '10,000 L Tankers', val: fmt(liters / 10000, 1) + ' nos' }
+      ], 'Add ~5% extra water for air venting & pressure makeup.');
+    }
+
+    // 6. Brickwork
+    function calcBrick() {
+      var L = num('br_len');
+      var H = num('br_hgt');
+      var thk = parseFloat(document.getElementById('br_thk').value) / 1000;
+      var ratio = parseFloat(document.getElementById('br_mix').value);
+
+      if (L <= 0 || H <= 0) {
+        alert('Please enter valid Wall Length and Height.');
+        return;
+      }
+      var wallVol = L * H * thk;
+      var bricks = Math.ceil(wallVol * 500 * 1.05); // 500 modular bricks/m3 + 5% wastage
+      var dryMortar = wallVol * 0.25 * 1.33;
+      var cemBags = (dryMortar / (1 + ratio)) / 0.035;
+      var sandVol = (dryMortar * ratio) / (1 + ratio);
+
+      showResult('res_brick', [
+        { label: 'Masonry Volume', val: fmt(wallVol) + ' m³' },
+        { label: 'Bricks (+5% waste)', val: bricks.toLocaleString('en-IN') + ' nos' },
+        { label: 'Cement (50 kg bags)', val: fmt(cemBags, 1) + ' bags' },
+        { label: 'Sand Volume', val: fmt(sandVol) + ' m³ (' + fmt(sandVol * 35.315, 0) + ' cft)' }
+      ], 'Based on 500 modular bricks per m³ with 10 mm mortar joints.');
+    }
+
+    // 7. Pipe Weight
+    function calcPipe() {
+      var rho = parseFloat(document.getElementById('pp_mat').value);
+      var od = num('pp_od');
+      var t = num('pp_thk');
+      var len = num('pp_len');
+
+      if (od <= 0 || t <= 0 || len <= 0 || t >= od / 2) {
+        alert('Please enter valid OD, Wall Thickness, and Length.');
+        return;
+      }
+      var odM = od / 1000;
+      var tM = t / 1000;
+      var unitWt = Math.PI * (odM - tM) * tM * rho;
+      var totalKg = unitWt * len;
+      var totalMT = totalKg / 1000;
+
+      showResult('res_pipe', [
+        { label: 'Unit Pipe Weight', val: fmt(unitWt) + ' kg/m' },
+        { label: '6m Pipe Weight', val: fmt(unitWt * 6) + ' kg' },
+        { label: 'Total Weight (kg)', val: fmt(totalKg) + ' kg' },
+        { label: 'Total Tonnage', val: fmt(totalMT, 3) + ' MT' }
+      ], 'Approx. ' + fmt(20000 / (unitWt * 6), 1) + ' pipes (6m each) per 20-MT trailer.');
+    }
+
+    // 8. Unit Converter
+    var convData = {
+      length: {
+        m: { label: 'Meters (m)', toBase: 1 },
+        ft: { label: 'Feet (ft)', toBase: 0.3048 },
+        inch: { label: 'Inches (in)', toBase: 0.0254 },
+        mm: { label: 'Millimeters (mm)', toBase: 0.001 }
+      },
+      area: {
+        sqm: { label: 'Sq. Meters (m²)', toBase: 1 },
+        sqft: { label: 'Sq. Feet (ft²)', toBase: 0.092903 },
+        acre: { label: 'Acres', toBase: 4046.856 },
+        hectare: { label: 'Hectares', toBase: 10000 }
+      },
+      volume: {
+        cum: { label: 'Cubic Meters (m³)', toBase: 1 },
+        cft: { label: 'Cubic Feet (CFT)', toBase: 0.0283168 },
+        liter: { label: 'Liters (L)', toBase: 0.001 }
+      },
+      pressure: {
+        kgcm2: { label: 'kg/cm²', toBase: 1 },
+        bar: { label: 'Bar', toBase: 1.01972 },
+        psi: { label: 'PSI', toBase: 0.070307 },
+        mhead: { label: 'Meter Water Head', toBase: 0.1 }
+      }
+    };
+
+    function updateConvUnits() {
+      var cat = document.getElementById('cv_cat').value;
+      var fromSel = document.getElementById('cv_from');
+      var units = convData[cat];
+      fromSel.innerHTML = '';
+      for (var k in units) {
+        if (units.hasOwnProperty(k)) {
+          var opt = document.createElement('option');
+          opt.value = k;
+          opt.textContent = units[k].label;
+          fromSel.appendChild(opt);
+        }
+      }
+      calcConvert();
+    }
+
+    function calcConvert() {
+      var cat = document.getElementById('cv_cat').value;
+      var val = parseFloat(document.getElementById('cv_val').value);
+      var fromKey = document.getElementById('cv_from').value;
+      if (isNaN(val)) {
+        document.getElementById('res_convert').classList.remove('show');
+        return;
+      }
+      var units = convData[cat];
+      var baseVal = val * units[fromKey].toBase;
+      var items = [];
+      for (var k in units) {
+        if (units.hasOwnProperty(k)) {
+          var converted = baseVal / units[k].toBase;
+          items.push({ label: units[k].label, val: fmt(converted, 4) });
+        }
+      }
+      showResult('res_convert', items, '');
+    }
+
+    // Initialize converter dropdown on page load
+    updateConvUnits();
+  </script>
+</body>
+</html>
